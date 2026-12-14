@@ -1,0 +1,96 @@
+# RenshuVerse
+
+RenshuVerse is a React (Vite) frontend with a FastAPI Python backend.
+
+## Prerequisites
+
+Install these before setup:
+
+- [Python 3.10 or newer](https://www.python.org/downloads/)
+  - On Windows, select **Add Python to PATH** during installation.
+- [Node.js LTS](https://nodejs.org/) (includes npm)
+- [Git](https://git-scm.com/download/win)
+
+Verify the installations in Command Prompt or PowerShell:
+
+```bat
+python --version
+node --version
+npm --version
+git --version
+```
+
+## First-time setup
+
+Clone the project, open Command Prompt or PowerShell in the project folder, and run:
+
+Command:
+.\setup.bat
+
+This creates `backend\venv`, installs the Python packages from
+`backend\requirements.txt`, and installs the exact frontend dependencies from
+`frontend\package-lock.json`.
+
+Do not commit `backend\venv`, `frontend\node_modules`, or environment files.
+
+## Start the app
+
+From the project root:
+
+Command: 
+.\start.bat
+
+This opens separate terminal windows for the frontend and backend:
+
+- Frontend: http://localhost:5173
+- Backend: http://127.0.0.1:8000
+- Interactive API documentation: http://127.0.0.1:8000/docs
+
+To stop both servers, close the two terminal windows.
+
+## Start the servers manually
+
+Backend:
+
+```bat
+backend\venv\Scripts\activate.bat
+cd backend
+uvicorn main:app --reload --host 127.0.0.1 --port 8000
+```
+
+Frontend (in a second terminal):
+
+```bat
+cd frontend
+npm run dev
+```
+
+## Common commands
+
+Frontend:
+
+```bat
+cd frontend
+npm run dev
+npm run build
+npm run lint
+npm ci
+```
+
+Backend:
+
+```bat
+backend\venv\Scripts\activate.bat
+python -m pip install -r backend\requirements.txt
+python -m pip freeze
+```
+
+## Troubleshooting
+
+- **`python` is not recognized:** Reinstall Python and enable **Add Python to PATH**, or reinstall and use the Python Launcher.
+- **`node` or `npm` is not recognized:** Install the Node.js LTS release and reopen the terminal.
+- **Windows reports an `EPERM` error while installing frontend packages:** Close all running Vite/Node terminals, then run `setup.bat` again.
+- **Port 5173 or 8000 is already in use:** Close the existing server or change the port. If the backend port changes, update the fetch URL in `frontend\src\App.jsx`.
+- **PowerShell blocks `activate.ps1`:** Use the `.bat` commands in this guide or run `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`.
+- **Frontend cannot reach the backend:** Confirm both servers are running and that the backend is available at http://127.0.0.1:8000.
+- **Dependencies changed after a pull:** Run `setup.bat` again.
