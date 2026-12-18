@@ -92,6 +92,36 @@ python -m pip freeze
 The frontend includes email/password sign-up and login using Supabase Auth.
 Local configuration is in `frontend\.env.local`, which is ignored by Git.
 
+### Manually create `frontend\.env.local`
+
+`frontend\.env.local` is not included when you clone the repository because
+`*.local` is ignored by Git. Create it manually in the `frontend` folder:
+
+1. Open the `frontend` folder in File Explorer.
+2. Create a new file named `.env.local`.
+3. Add the shared Supabase public project settings:
+
+```env
+VITE_SUPABASE_URL=https://aibdbneeqhiinhhhhxvs.supabase.co
+VITE_SUPABASE_ANON_KEY=YOUR_SHARED_PUBLIC_ANON_OR_PUBLISHABLE_KEY
+```
+
+Replace `YOUR_SHARED_PUBLIC_ANON_OR_PUBLISHABLE_KEY` with the public
+anon/publishable key supplied by the project owner. This is the key shown in
+Supabase under **Project Settings → API**, not the `service_role` key.
+
+If the key has changed, ask the project owner for the current public
+anon/publishable key rather than using a key from another Supabase project.
+
+After creating or changing `.env.local`, stop and restart the Vite server:
+
+```bat
+cd frontend
+npm run dev
+```
+
+The frontend will be available at `http://localhost:5173`.
+
 Run `supabase\profiles.sql` in the Supabase SQL Editor to create the profiles
 table and automatically populate it when a user signs up. In Supabase
 Authentication settings, configure the local redirect URL
