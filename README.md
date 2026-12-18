@@ -9,6 +9,8 @@ Install these before setup:
 - [Python 3.10 or newer](https://www.python.org/downloads/)
   - On Windows, select **Add Python to PATH** during installation.
 - [Node.js LTS](https://nodejs.org/) (includes npm)
+  - Node.js 20.19 or newer, or 22.12 or newer
+  - npm 9 or newer
 - [Git](https://git-scm.com/download/win)
 
 Verify the installations in Command Prompt or PowerShell:
@@ -84,6 +86,21 @@ backend\venv\Scripts\activate.bat
 python -m pip install -r backend\requirements.txt
 python -m pip freeze
 ```
+
+## Supabase authentication
+
+The frontend includes email/password sign-up and login using Supabase Auth.
+Local configuration is in `frontend\.env.local`, which is ignored by Git.
+
+Run `supabase\profiles.sql` in the Supabase SQL Editor to create the profiles
+table and automatically populate it when a user signs up. In Supabase
+Authentication settings, configure the local redirect URL
+`http://localhost:5173` and disable email confirmation if you do not want
+users to confirm their email before signing in.
+
+Only the public Supabase URL and public anon/publishable key belong in the
+frontend. Never place the `service_role` key in `frontend\.env.local` or any
+browser application.
 
 ## Troubleshooting
 

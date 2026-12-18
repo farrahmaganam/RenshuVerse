@@ -16,6 +16,25 @@ if errorlevel 1 (
     exit /b 1
 )
 
+node -e "const p=process.versions.node.split('.').map(Number); if (!(p[0]===20&&p[1]>=19 || p[0]===22&&p[1]>=12 || p[0]>=24)) process.exit(1)"
+if errorlevel 1 (
+    echo ERROR: Node.js 20.19 or newer is required. Node.js 22.12 or newer is recommended.
+    echo Install the Node.js LTS release, reopen the terminal, and run setup.bat again.
+    exit /b 1
+)
+
+for /f "tokens=1 delims=." %%v in ('npm.cmd --version 2^>nul') do set "NPM_MAJOR=%%v"
+if not defined NPM_MAJOR (
+    echo ERROR: npm 9 or newer is required. Upgrade npm with: npm install -g npm
+    echo Reopen the terminal and run setup.bat again.
+    exit /b 1
+)
+if %NPM_MAJOR% LSS 9 (
+    echo ERROR: npm 9 or newer is required. Upgrade npm with: npm install -g npm
+    echo Reopen the terminal and run setup.bat again.
+    exit /b 1
+)
+
 echo.
 echo Setting up the Python backend...
 if not exist "backend\venv" (
