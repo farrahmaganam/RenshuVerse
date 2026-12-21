@@ -132,12 +132,35 @@ Only the public Supabase URL and public anon/publishable key belong in the
 frontend. Never place the `service_role` key in `frontend\.env.local` or any
 browser application.
 
+## AI practice questions (GroqCloud)
+
+The Mock Generator creates JLPT N5/N4 vocabulary, kanji, or grammar questions
+using GroqCloud. The backend verifies the signed-in user's Supabase session
+before calling Groq.
+
+1. Copy `backend\.env.example` to `backend\.env`.
+2. Set `GROQ_API_KEY` to a newly generated GroqCloud key. Do not use a key that
+   has been shared in chat, committed, or otherwise exposed; revoke exposed keys.
+3. Set `SUPABASE_URL` and `SUPABASE_ANON_KEY` to the same Supabase project URL
+   and public anon/publishable key used by the frontend. Never use the
+   `service_role` key.
+4. `GROQ_MODEL` defaults to `openai/gpt-oss-20b`; change it in `backend\.env`
+   to another model currently available to your GroqCloud account if needed.
+5. In `frontend\.env.local`, set `VITE_API_BASE_URL=http://127.0.0.1:8000`.
+   Restart the backend and Vite after changing environment files.
+
+The Groq key belongs only in `backend\.env`, never in the frontend or source
+control. The generator returns the answers to the browser so it can score the
+quiz; this first version does not save quiz results or personalize questions
+from a student's history.
+
 ## Troubleshooting
 
 - **`python` is not recognized:** Reinstall Python and enable **Add Python to PATH**, or reinstall and use the Python Launcher.
 - **`node` or `npm` is not recognized:** Install the Node.js LTS release and reopen the terminal.
 - **Windows reports an `EPERM` error while installing frontend packages:** Close all running Vite/Node terminals, then run `setup.bat` again.
-- **Port 5173 or 8000 is already in use:** Close the existing server or change the port. If the backend port changes, update the fetch URL in `frontend\src\App.jsx`.
+- **Port 5173 or 8000 is already in use:** Close the existing server or change the port. If the backend port changes, update `VITE_API_BASE_URL` in `frontend\.env.local`.
 - **PowerShell blocks `activate.ps1`:** Use the `.bat` commands in this guide or run `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`.
 - **Frontend cannot reach the backend:** Confirm both servers are running and that the backend is available at http://127.0.0.1:8000.
+- **AI practice is not configured:** Confirm `backend\.env` contains the Groq key and Supabase URL/public key, then restart the backend.
 - **Dependencies changed after a pull:** Run `setup.bat` again.

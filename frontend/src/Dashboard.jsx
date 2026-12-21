@@ -1,6 +1,7 @@
 
 import { useState } from "react";
 import { supabase } from "./supabaseClient";
+import MockGenerator from "./MockGenerator";
 import "./Dashboard.css";
 
 function Dashboard({ session }) {
@@ -36,7 +37,7 @@ function Dashboard({ session }) {
         return <LibraryPage />;
 
       case "Mock Generator":
-        return <MockGeneratorPage />;
+        return <MockGenerator />;
 
       case "Mock Results":
         return <MockResultsPage />;
@@ -344,16 +345,6 @@ function LibraryPage() {
 }
 
 /* MOCK GENERATOR PAGE */
-function MockGeneratorPage() {
-  return (
-    <PagePlaceholder
-      title="Mock Generator"
-      description="Create practice exams to test your Japanese knowledge."
-      icon="✎"
-    />
-  );
-}
-
 /* MOCK RESULTS PAGE */
 function MockResultsPage() {
   return (
