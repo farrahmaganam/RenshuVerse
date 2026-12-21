@@ -18,6 +18,7 @@
 }
 
 .auth-card h1 {
+  font-size: 30px;
   margin: 0;
   color: var(--text-h);
 }
@@ -28,6 +29,7 @@
 }
 
 .auth-card label {
+  font-size: 14px;
   display: grid;
   gap: 6px;
   color: var(--text-h);
@@ -36,25 +38,25 @@
 .auth-card input {
   width: 100%;
   box-sizing: border-box;
-  padding: 10px 12px;
-  border: 1px solid var(--border);
+  padding: 4px 10px;
+  border: 1px solid #293548;
   border-radius: 6px;
   font: inherit;
 }
 
 .auth-card button {
-  padding: 10px 14px;
+  padding: 8px 10px;
   border: 0;
   border-radius: 6px;
-  background: var(--accent);
+  background: #204371;
   color: white;
-  font: inherit;
+  font-size: 14px;
   cursor: pointer;
 }
 
 .auth-card .link-button {
   background: transparent;
-  color: var(--accent);
+  color: #204371;
   padding: 0;
 }
 
@@ -62,4 +64,10 @@
   margin: 0;
   color: var(--text-h);
   overflow-wrap: anywhere;
+}
+
+.logo {
+  width: 100px;
+  height: auto;
+  justify-self: center;
 }

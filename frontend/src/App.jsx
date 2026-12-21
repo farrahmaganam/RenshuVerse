@@ -1,6 +1,8 @@
+
 import { useEffect, useState } from "react";
 import "./App.css";
 import { supabase } from "./supabaseClient";
+import Dashboard from "./Dashboard";
 
 function App() {
   const [session, setSession] = useState(null);
@@ -17,9 +19,11 @@ function App() {
       setLoading(false);
     });
 
-    const { data } = supabase.auth.onAuthStateChange((_event, nextSession) => {
-      setSession(nextSession);
-    });
+    const { data } = supabase.auth.onAuthStateChange(
+      (_event, nextSession) => {
+        setSession(nextSession);
+      }
+    );
 
     return () => data.subscription.unsubscribe();
   }, []);
@@ -42,7 +46,9 @@ function App() {
         return;
       }
 
-      setStatus("Account created. Check your email if confirmation is enabled.");
+      setStatus(
+        "Account created. Check your email if confirmation is enabled."
+      );
       return;
     }
 
@@ -51,34 +57,35 @@ function App() {
       password,
     });
 
-    if (error) setStatus(error.message);
+    if (error) {
+      setStatus(error.message);
+    }
   }
 
-  async function handleLogout() {
-    const { error } = await supabase.auth.signOut();
-    if (error) setStatus(error.message);
-  }
-
-  if (loading) return <main className="auth-page"><p>Loading...</p></main>;
-
-  if (session) {
-    const profile = session.user.user_metadata;
+  if (loading) {
     return (
       <main className="auth-page">
-        <section className="auth-card">
-          <h1>Welcome{profile.username ? `, ${profile.username}` : ""}</h1>
-          <p>Signed in as {session.user.email}</p>
-          {status && <p className="status">{status}</p>}
-          <button type="button" onClick={handleLogout}>Log out</button>
-        </section>
+        <p>Loading...</p>
       </main>
     );
+  }
+
+  // Redirect to Dashboard after login
+  if (session) {
+    return <Dashboard session={session} />;
   }
 
   return (
     <main className="auth-page">
       <section className="auth-card">
+        <img
+          src="/RenshuVerse_logo.svg"
+          alt="RenshūVerse Logo"
+          className="logo"
+        />
+
         <h1>{mode === "login" ? "Log in" : "Create account"}</h1>
+
         <form onSubmit={handleSubmit}>
           {mode === "signup" && (
             <label>
@@ -91,6 +98,7 @@ function App() {
               />
             </label>
           )}
+
           <label>
             Email
             <input
@@ -101,6 +109,7 @@ function App() {
               autoComplete="email"
             />
           </label>
+
           <label>
             Password
             <input
@@ -109,12 +118,21 @@ function App() {
               onChange={(event) => setPassword(event.target.value)}
               required
               minLength={6}
-              autoComplete={mode === "login" ? "current-password" : "new-password"}
+              autoComplete={
+                mode === "login"
+                  ? "current-password"
+                  : "new-password"
+              }
             />
           </label>
-          <button type="submit">{mode === "login" ? "Log in" : "Sign up"}</button>
+
+          <button type="submit">
+            {mode === "login" ? "Log in" : "Sign up"}
+          </button>
         </form>
+
         {status && <p className="status">{status}</p>}
+
         <button
           type="button"
           className="link-button"
@@ -123,7 +141,9 @@ function App() {
             setMode(mode === "login" ? "signup" : "login");
           }}
         >
-          {mode === "login" ? "Create an account" : "Already have an account?"}
+          {mode === "login"
+            ? "Create an account"
+            : "Already have an account?"}
         </button>
       </section>
     </main>
