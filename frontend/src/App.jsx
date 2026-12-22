@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import "./App.css";
 import { supabase } from "./supabaseClient";
-import Dashboard from "./Dashboard";
+import Dashboard from "./components/Dashboard";
 
 function App() {
   const [session, setSession] = useState(null);
@@ -52,13 +52,19 @@ function App() {
       return;
     }
 
-    const { error } = await supabase.auth.signInWithPassword({
+    const { data, error } = await supabase.auth.signInWithPassword({
       email,
       password,
     });
 
     if (error) {
       setStatus(error.message);
+      return;
+    }
+
+    if (mode === "admin" && data.user.app_metadata?.role !== "admin") {
+      await supabase.auth.signOut();
+      setStatus("This account does not have administrator access.");
     }
   }
 
@@ -84,7 +90,13 @@ function App() {
           className="logo"
         />
 
-        <h1>{mode === "login" ? "Log in" : "Create account"}</h1>
+        <h1>
+          {mode === "signup"
+            ? "Create account"
+            : mode === "admin"
+              ? "Admin login"
+              : "Log in"}
+        </h1>
 
         <form onSubmit={handleSubmit}>
           {mode === "signup" && (
@@ -119,7 +131,7 @@ function App() {
               required
               minLength={6}
               autoComplete={
-                mode === "login"
+                mode !== "signup"
                   ? "current-password"
                   : "new-password"
               }
@@ -127,24 +139,66 @@ function App() {
           </label>
 
           <button type="submit">
-            {mode === "login" ? "Log in" : "Sign up"}
+            {mode === "signup"
+              ? "Sign up"
+              : mode === "admin"
+                ? "Admin log in"
+                : "Log in"}
           </button>
         </form>
 
         {status && <p className="status">{status}</p>}
 
-        <button
-          type="button"
-          className="link-button"
-          onClick={() => {
-            setStatus("");
-            setMode(mode === "login" ? "signup" : "login");
-          }}
-        >
-          {mode === "login"
-            ? "Create an account"
-            : "Already have an account?"}
-        </button>
+        {mode === "login" && (
+          <>
+            <button
+              type="button"
+              className="link-button"
+              onClick={() => {
+                setStatus("");
+                setMode("signup");
+              }}
+            >
+              Create an account
+            </button>
+            <button
+              type="button"
+              className="link-button"
+              onClick={() => {
+                setStatus("");
+                setMode("admin");
+              }}
+            >
+              Admin login
+            </button>
+          </>
+        )}
+
+        {mode === "signup" && (
+          <button
+            type="button"
+            className="link-button"
+            onClick={() => {
+              setStatus("");
+              setMode("login");
+            }}
+          >
+            Already have an account?
+          </button>
+        )}
+
+        {mode === "admin" && (
+          <button
+            type="button"
+            className="link-button"
+            onClick={() => {
+              setStatus("");
+              setMode("login");
+            }}
+          >
+            Return to user login
+          </button>
+        )}
       </section>
     </main>
   );

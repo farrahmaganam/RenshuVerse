@@ -1,11 +1,16 @@
 
 import { useState } from "react";
-import { supabase } from "./supabaseClient";
+import { supabase } from "../supabaseClient";
 import MockGenerator from "./MockGenerator";
-import "./Dashboard.css";
+import Library from "../pages/Library";
+import AdminLibrary from "../pages/AdminLibrary";
+import "../Dashboard.css";
 
 function Dashboard({ session }) {
-  const [activePage, setActivePage] = useState("Dashboard");
+  const isAdmin = session.user.app_metadata?.role === "admin";
+  const [activePage, setActivePage] = useState(
+    isAdmin ? "Admin Library" : "Dashboard"
+  );
 
   const profile = session.user.user_metadata || {};
 
@@ -15,6 +20,7 @@ function Dashboard({ session }) {
     { name: "Library", icon: "▣" },
     { name: "Mock Generator", icon: "✎" },
     { name: "Mock Results", icon: "▥" },
+    ...(isAdmin ? [{ name: "Admin Library", icon: "⚙" }] : []),
   ];
 
   async function handleLogout() {
@@ -26,26 +32,29 @@ function Dashboard({ session }) {
   }
 
   function renderContent() {
-    switch (activePage) {
-      case "Dashboard":
-        return <DashboardHome profile={profile} />;
+  switch (activePage) {
+    case "Dashboard":
+      return <DashboardHome profile={profile} />;
 
-      case "Review":
-        return <ReviewPage />;
+    case "Review":
+      return <ReviewPage />;
 
-      case "Library":
-        return <LibraryPage />;
+    case "Library":
+      return <Library />;
 
-      case "Mock Generator":
-        return <MockGenerator />;
+    case "Admin Library":
+      return isAdmin ? <AdminLibrary userId={session.user.id} /> : <Library />;
 
-      case "Mock Results":
-        return <MockResultsPage />;
+    case "Mock Generator":
+      return <MockGenerator />;
 
-      default:
-        return <DashboardHome profile={profile} />;
-    }
+    case "Mock Results":
+      return <MockResultsPage />;
+
+    default:
+      return <DashboardHome profile={profile} />;
   }
+}
 
   return (
     <div className="dashboard-layout">
@@ -333,16 +342,6 @@ function ReviewPage() {
   );
 }
 
-/* LIBRARY PAGE */
-function LibraryPage() {
-  return (
-    <PagePlaceholder
-      title="Library"
-      description="Access your saved vocabulary, grammar, and learning materials."
-      icon="▣"
-    />
-  );
-}
 
 /* MOCK GENERATOR PAGE */
 /* MOCK RESULTS PAGE */
