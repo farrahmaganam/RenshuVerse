@@ -122,9 +122,36 @@ npm run dev
 
 The frontend will be available at `http://localhost:5173`.
 
-Run `supabase\profiles.sql` in the Supabase SQL Editor to create the profiles
-table and automatically populate it when a user signs up. In Supabase
-Authentication settings, configure the local redirect URL
+Run these files in the Supabase SQL Editor, in order:
+
+1. `supabase\profiles.sql` creates `profiles`, defaults new accounts to the
+   `user` role, and installs the role-check helper and RLS policies.
+2. Replace `admin@example.com` with the exact email of a trusted existing
+   account in the promotion statement at the end of `profiles.sql`, then run
+   that statement to promote the account to `admin`. Do not let users choose
+   their own role during sign-up.
+3. `supabase\shared_library.sql` creates the shared study-materials table and
+   lets authenticated users read it while restricting writes to admins.
+4. `supabase\library.sql` creates the per-user library table.
+
+The frontend looks up `profiles.role` after sign-in. Admins are sent to
+`/admin`; users go to `/`. This is a client-side route guard because the
+frontend is a Vite SPA, not a server-rendered app with middleware. Supabase
+RLS remains the security boundary and rejects unauthorized direct database
+writes regardless of the route.
+
+Quick verification:
+
+1. Sign in as the promoted admin, add a material in **Admin Library**, and
+   confirm it appears in the shared library.
+2. Sign in as a normal account and confirm the material appears in **Library**.
+3. As the normal account, open `/admin` and confirm it returns to the user
+   dashboard. Also try inserting, updating, or deleting a
+   `shared_study_materials` row directly through the Supabase client. The
+   insert should return an RLS error; updates and deletes should affect zero
+   rows. Verify the row remains unchanged.
+
+In Supabase Authentication settings, configure the local redirect URL
 `http://localhost:5173` and disable email confirmation if you do not want
 users to confirm their email before signing in.
 

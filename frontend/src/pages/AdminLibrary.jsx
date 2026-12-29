@@ -138,10 +138,17 @@ function AdminLibrary({ userId }) {
       setIsFormOpen(false);
       setEditingId(null);
     } catch (saveError) {
+      console.error("Could not save shared study material:", saveError);
       setError(
         saveError instanceof Error
           ? saveError.message
-          : "Could not save this study material."
+          : saveError &&
+              typeof saveError === "object" &&
+              "message" in saveError
+            ? String(saveError.message)
+            : typeof saveError === "string"
+              ? saveError
+              : "Could not save this study material. Check the browser console for details."
       );
     } finally {
       setSaving(false);
