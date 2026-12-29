@@ -16,6 +16,7 @@ create table if not exists public.shared_study_materials (
 
 alter table public.shared_study_materials enable row level security;
 
+revoke all on public.shared_study_materials from anon;
 grant select, insert, update, delete
 on public.shared_study_materials
 to authenticated;
@@ -34,7 +35,7 @@ create policy "Admins can add shared materials"
 on public.shared_study_materials
 for insert
 to authenticated
-with check ((auth.jwt() -> 'app_metadata' ->> 'role') = 'admin');
+with check (public.is_admin());
 
 drop policy if exists "Admins can update shared materials"
 on public.shared_study_materials;
@@ -42,8 +43,8 @@ create policy "Admins can update shared materials"
 on public.shared_study_materials
 for update
 to authenticated
-using ((auth.jwt() -> 'app_metadata' ->> 'role') = 'admin')
-with check ((auth.jwt() -> 'app_metadata' ->> 'role') = 'admin');
+using (public.is_admin())
+with check (public.is_admin());
 
 drop policy if exists "Admins can delete shared materials"
 on public.shared_study_materials;
@@ -51,10 +52,9 @@ create policy "Admins can delete shared materials"
 on public.shared_study_materials
 for delete
 to authenticated
-using ((auth.jwt() -> 'app_metadata' ->> 'role') = 'admin');
+using (public.is_admin());
 
 create index if not exists shared_study_materials_category_level_idx
 on public.shared_study_materials (category, level);
 
--- Grant admin access to a trusted account by setting app_metadata.role to "admin"
--- in Supabase Dashboard > Authentication > Users. Do not set this in user_metadata.
+-- Run supabase/profiles.sql first to create the profile-backed role helper.
