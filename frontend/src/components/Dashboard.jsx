@@ -6,8 +6,8 @@ import Library from "../pages/Library";
 import AdminLibrary from "../pages/AdminLibrary";
 import "../Dashboard.css";
 
-function Dashboard({ session }) {
-  const isAdmin = session.user.app_metadata?.role === "admin";
+function Dashboard({ session, role }) {
+  const isAdmin = role === "admin";
   const [activePage, setActivePage] = useState(
     isAdmin ? "Admin Library" : "Dashboard"
   );
