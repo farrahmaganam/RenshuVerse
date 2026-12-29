@@ -6,9 +6,7 @@ import Dashboard from "./components/Dashboard";
 
 function App() {
   const [session, setSession] = useState(null);
-  const [mode, setMode] = useState(
-    window.location.pathname === "/admin" ? "admin" : "login"
-  );
+  const [mode, setMode] = useState("login");
   const [routeVersion, setRouteVersion] = useState(0);
   const [email, setEmail] = useState("");
   const [username, setUsername] = useState("");
@@ -181,13 +179,7 @@ function App() {
           className="logo"
         />
 
-        <h1>
-          {mode === "signup"
-            ? "Create account"
-            : mode === "admin"
-              ? "Admin login"
-              : "Log in"}
-        </h1>
+        <h1>{mode === "signup" ? "Create account" : "Log in"}</h1>
 
         <form onSubmit={handleSubmit}>
           {mode === "signup" && (
@@ -230,11 +222,7 @@ function App() {
           </label>
 
           <button type="submit">
-            {mode === "signup"
-              ? "Sign up"
-              : mode === "admin"
-                ? "Admin log in"
-                : "Log in"}
+            {mode === "signup" ? "Sign up" : "Log in"}
           </button>
         </form>
 
@@ -252,16 +240,6 @@ function App() {
             >
               Create an account
             </button>
-            <button
-              type="button"
-              className="link-button"
-              onClick={() => {
-                setStatus("");
-                setMode("admin");
-              }}
-            >
-              Admin login
-            </button>
           </>
         )}
 
@@ -278,18 +256,6 @@ function App() {
           </button>
         )}
 
-        {mode === "admin" && (
-          <button
-            type="button"
-            className="link-button"
-            onClick={() => {
-              setStatus("");
-              setMode("login");
-            }}
-          >
-            Return to user login
-          </button>
-        )}
       </section>
     </main>
   );
