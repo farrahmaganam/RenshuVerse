@@ -97,8 +97,16 @@
 
 .nav-icon {
   width: 20px;
-  text-align: center;
-  font-size: 19px;
+  height: 20px;
+  flex: 0 0 20px;
+  display: inline-block;
+  background-color: currentColor;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
 }
 
 /* SIDEBAR BOTTOM */

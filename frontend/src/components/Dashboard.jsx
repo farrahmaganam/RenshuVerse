@@ -4,6 +4,7 @@ import { supabase } from "../supabaseClient";
 import MockGenerator from "./MockGenerator";
 import Library from "../pages/Library";
 import AdminLibrary from "../pages/AdminLibrary";
+import Review from "../pages/Review";
 import "../Dashboard.css";
 
 function Dashboard({ session }) {
@@ -15,12 +16,12 @@ function Dashboard({ session }) {
   const profile = session.user.user_metadata || {};
 
   const menuItems = [
-    { name: "Dashboard", icon: "⌂" },
-    { name: "Review", icon: "▤" },
-    { name: "Library", icon: "▣" },
-    { name: "Mock Generator", icon: "✎" },
-    { name: "Mock Results", icon: "▥" },
-    ...(isAdmin ? [{ name: "Admin Library", icon: "⚙" }] : []),
+    { name: "Dashboard", icon: "/dashboard.svg" },
+    { name: "Review", icon: "/review.svg" },
+    { name: "Library", icon: "/library.svg" },
+    { name: "Mock Generator", icon: "/mock.svg" },
+    { name: "Mock Results", icon: "/results.svg" },
+    ...(isAdmin ? [{ name: "Admin Library", icon: "/library.svg" }] : []),
   ];
 
   async function handleLogout() {
@@ -37,7 +38,7 @@ function Dashboard({ session }) {
       return <DashboardHome profile={profile} />;
 
     case "Review":
-      return <ReviewPage />;
+      return <Review onOpenLibrary={() => setActivePage("Library")} />;
 
     case "Library":
       return <Library />;
@@ -69,8 +70,6 @@ function Dashboard({ session }) {
           <span>RenshūVerse</span>
         </div>
 
-        <div className="sidebar-label">MENU</div>
-
         <nav className="sidebar-nav">
           {menuItems.map((item) => (
             <button
@@ -80,25 +79,21 @@ function Dashboard({ session }) {
               }`}
               onClick={() => setActivePage(item.name)}
             >
-              <span className="nav-icon">{item.icon}</span>
+              <span
+                className="nav-icon"
+                style={{
+                  WebkitMaskImage: `url("${item.icon}")`,
+                  maskImage: `url("${item.icon}")`,
+                }}
+                aria-hidden="true"
+              />
               <span>{item.name}</span>
             </button>
           ))}
         </nav>
 
         <div className="sidebar-bottom">
-          <div className="sidebar-user">
-            <div className="user-avatar">
-              {(profile.username || session.user.email || "U")
-                .charAt(0)
-                .toUpperCase()}
-            </div>
-
-            <div className="user-info">
-              <strong>{profile.username || "Student"}</strong>
-              <small>{session.user.email}</small>
-            </div>
-          </div>
+          
 
           <button
             className="logout-button"
@@ -141,15 +136,7 @@ function Dashboard({ session }) {
 function DashboardHome({ profile }) {
   return (
     <>
-      <div className="page-heading">
-        <div>
-          <h1>Dashboard</h1>
-          <p>Track your learning progress and keep improving.</p>
-        </div>
-        <span className="date-label">
-          YOUR LEARNING SPACE
-        </span>
-      </div>
+      
 
       <section className="welcome-banner">
         <div>
@@ -330,18 +317,6 @@ function StatCard({ label, value, change, icon }) {
     </div>
   );
 }
-
-/* REVIEW PAGE */
-function ReviewPage() {
-  return (
-    <PagePlaceholder
-      title="Review"
-      description="Strengthen your knowledge through daily practice."
-      icon="▤"
-    />
-  );
-}
-
 
 /* MOCK GENERATOR PAGE */
 /* MOCK RESULTS PAGE */
